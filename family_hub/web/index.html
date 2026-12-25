@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family Hub</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="/static/style.css"></head><body>
+<main>
+<section class="band top">
+<header><div><h1>Wer isst mit?</h1><p id="range"></p></div>
+<div class="act"><div class="seg" role="group" aria-label="Mahlzeit"><button id="lunch">Mittag</button><button id="dinner">Abend</button></div><button class="b" id="undo">Rückgängig</button></div></header>
+<p id="warn" role="status"></p>
+<div id="now"><div id="table"></div><div id="day"></div></div>
+<form id="cmd"><label for="say">Sag dem Hub, was sich ändert</label><input id="say" autocomplete="off" maxlength="300" placeholder="Tausche die Pasta mit den Burgern für heute Abend"><button class="b main">Ausführen</button></form>
+<div id="out" aria-live="polite"></div></section>
+<section class="band"><div class="head"><h2 id="wh">Die Woche</h2><div class="act"><button class="b" id="prev">Vorige Woche</button><button class="b" id="today">Heute</button><button class="b" id="following">Nächste Woche</button></div></div>
+<p class="soft">Rot heißt: isst mit. Tippt auf ein Feld, um es zu ändern. Gestrichelte Felder habt ihr selbst geändert.</p><div id="week"></div></section>
+<section class="band"><h2>Einkaufsliste</h2><p class="soft" id="ln"></p><ul id="list"></ul><p class="soft" id="src"></p></section>
+</main><script src="/static/app.js"></script></body></html>

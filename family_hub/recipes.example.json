@@ -1,0 +1,13 @@
+[
+  {"id": "linsenbolognese", "name": "Linsenbolognese mit Nudeln", "minutes": 30, "vegetarian": true, "words": ["linsen", "bolognese", "nudel"], "ingredients": [["Nudeln", 110, "g"], ["Rote Linsen", 50, "g"], ["Passierte Tomaten", 150, "g"], ["Zwiebeln", 0.5, "Stück"]]},
+  {"id": "pfannkuchen", "name": "Pfannkuchen mit Apfelmus", "minutes": 20, "vegetarian": true, "words": ["pfannkuchen"], "ingredients": [["Mehl", 70, "g"], ["Milch", 130, "ml"], ["Eier", 1, "Stück"], ["Apfelmus", 100, "g"]]},
+  {"id": "curry", "name": "Gemüsecurry mit Reis", "minutes": 35, "vegetarian": true, "words": ["curry"], "ingredients": [["Reis", 70, "g"], ["Kokosmilch", 100, "ml"], ["Möhren", 100, "g"], ["Paprika", 0.5, "Stück"]]},
+  {"id": "brokkolinudeln", "name": "Brokkolinudeln", "minutes": 20, "vegetarian": true, "words": ["brokkoli", "nudel"], "ingredients": [["Nudeln", 110, "g"], ["Brokkoli", 150, "g"], ["Sahne", 50, "ml"], ["Parmesan", 20, "g"]]},
+  {"id": "haehnchenreis", "name": "Hähnchen-Reis-Pfanne", "minutes": 30, "vegetarian": false, "words": ["hähnchen", "hühnchen"], "ingredients": [["Hähnchenbrust", 130, "g"], ["Reis", 70, "g"], ["Paprika", 0.5, "Stück"], ["Zwiebeln", 0.5, "Stück"]]},
+  {"id": "gratin", "name": "Kartoffelgratin mit Salat", "minutes": 60, "vegetarian": true, "words": ["gratin"], "ingredients": [["Kartoffeln", 250, "g"], ["Sahne", 80, "ml"], ["Käse, gerieben", 40, "g"], ["Kopfsalat", 0.25, "Stück"]]},
+  {"id": "ofengemuese", "name": "Ofengemüse mit Feta", "minutes": 45, "vegetarian": true, "words": ["ofengemüse"], "ingredients": [["Kartoffeln", 200, "g"], ["Möhren", 100, "g"], ["Paprika", 0.5, "Stück"], ["Feta", 60, "g"]]},
+  {"id": "lachs", "name": "Lachs mit Kartoffeln", "minutes": 40, "vegetarian": false, "words": ["lachs", "fisch"], "ingredients": [["Lachsfilet", 130, "g"], ["Kartoffeln", 250, "g"], ["Brokkoli", 120, "g"]]},
+  {"id": "tomatensuppe", "name": "Tomatensuppe mit Brot", "minutes": 25, "vegetarian": true, "words": ["suppe"], "ingredients": [["Passierte Tomaten", 250, "g"], ["Sahne", 30, "ml"], ["Zwiebeln", 0.5, "Stück"], ["Brot", 80, "g"]]},
+  {"id": "pasta", "name": "Pasta mit Tomatensoße", "minutes": 25, "vegetarian": true, "words": ["pasta", "spaghetti", "nudel"], "ingredients": [["Nudeln", 120, "g"], ["Passierte Tomaten", 150, "g"], ["Parmesan", 20, "g"]]},
+  {"id": "burger", "name": "Burger", "minutes": 30, "vegetarian": false, "words": ["burger"], "ingredients": [["Burgerbrötchen", 1, "Stück"], ["Hackfleisch", 130, "g"], ["Kopfsalat", 0.15, "Stück"], ["Käse, gerieben", 20, "g"]]}
+]

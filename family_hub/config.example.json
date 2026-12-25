@@ -1,0 +1,18 @@
+{
+  "timezone": "Europe/Berlin",
+  "people": [
+    {"id": "alex", "name": "Alex", "role": "adult", "home_lunch": [true, false, false, true, false, true, true]},
+    {"id": "kim", "name": "Kim", "role": "adult", "home_lunch": [false, true, true, false, true, true, true]},
+    {"id": "mika", "name": "Mika", "role": "child", "way_minutes": 15, "school_end": ["12:15", "13:00", "12:15", "13:00", "11:30", null, null], "ical_env": "ICAL_MIKA"},
+    {"id": "lina", "name": "Lina", "role": "child", "way_minutes": 25, "school_end": ["13:05", "15:30", "13:05", "13:05", "13:05", null, null], "ical_env": "ICAL_LINA"}
+  ],
+  "lunch_earliest": "12:30",
+  "lunch_latest": "13:30",
+  "dinner": "18:30",
+  "buffer_minutes": 10,
+  "morning_message": "07:00",
+  "cook_minutes": {"lunch": [30, 20, 45, 20, 30, 60, 60], "dinner": [45, 45, 30, 45, 60, 60, 45]},
+  "vegetarian": false,
+  "calendars": [{"name": "Familie", "ical_env": "ICAL_FAMILY"}],
+  "notify": []
+}

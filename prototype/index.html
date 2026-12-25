@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family Hub Prototyp</title>
+<meta name="claude:search" content="Klickbarer Prototyp eines Familien-Dashboards für Küchentablet und Handy: Wochenübersicht, wer mittags und abends mitisst, mit Essensvorschlägen, Kocherinnerung, Wochenplan und Einkaufsliste. Gerichte lassen sich mit getippten Sätzen tauschen. Man tippt auf Teller oder Felder, um Anwesenheit zu ändern, und stellt Heimweg und Essenszeit ein. Gedeckter Tisch von oben auf buttergelbem Grund, Beispieldaten. Auch: Familienplaner, Essensplaner, Meal Planner.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#24122a);--ink:light-dark(#2b1630,#fff3da);--soft:light-dark(#6a5570,#cbb5cc);--y:light-dark(#ffcf4a,#3d2146);--cloth:light-dark(#fff6dc,#573363);--line:light-dark(#e6dce8,#50365a);--red:light-dark(#c8321b,#ff7a5c);--on:light-dark(#fff,#24122a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0;font-weight:700}
+h1{font-size:34px}h2{font-size:28px}h3{font-size:clamp(30px,4.6vw,46px)}
+p{margin:0}button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:12px;background:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding:26px max(16px,calc((100vw - 1180px)/2))}
+.y{background:var(--y)}.soft{color:var(--soft)}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;margin-bottom:20px}
+.act{display:flex;gap:8px;flex-wrap:wrap}
+.b{padding:8px 16px;border:2px solid var(--ink);font-weight:600}.b:disabled{opacity:.4;cursor:default}
+.p{background:var(--red);border-color:var(--red);color:var(--on)}
+#now{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+#table{background:var(--cloth);border-radius:44px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:6px;box-shadow:0 10px 0 light-dark(#dba41f,#1a0b1f)}
+#table button{padding:6px;display:grid;justify-items:center;line-height:1.25}
+#table svg{width:100%;max-width:170px;display:block}
+#table b{font-size:18px}#table span{font-size:14px}
+#day{display:grid;gap:14px;align-content:center}
+#day .dish{font:700 24px/1.15 Gabarito,sans-serif}
+.ev{font-weight:600}
+.seg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}.seg button{border-radius:0;padding:6px 16px;font-weight:600}.seg [aria-pressed=true]{background:var(--ink);color:var(--y)}
+.note{background:var(--bg);border-radius:18px;padding:14px 16px;display:grid;gap:10px}.note b{font-size:18px}.note .b{font-size:15px;padding:6px 12px}
+form{display:flex;gap:8px;margin:32px 0 10px;flex-wrap:wrap}form label{flex-basis:100%;font:700 22px/1.2 Gabarito,sans-serif}
+#say{flex:1 1 240px;min-height:48px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);padding:8px 14px;font-size:16px}
+#out{font-weight:600;font-size:18px;min-height:28px;margin-bottom:8px}#out .act{margin-top:8px}
+#ex button{text-decoration:underline;text-underline-offset:3px;padding:4px 10px 4px 0;text-align:left}
+.row{display:grid;grid-template-columns:78px repeat(4,minmax(0,1fr)) minmax(0,1.9fr);gap:6px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.row.head{border:0;font-weight:600;text-align:center;padding-bottom:4px;overflow-wrap:anywhere}
+.d{text-align:left;line-height:1.2;padding:4px 8px}.d small{font-size:13px;display:block}
+.sel .d{background:var(--ink);color:var(--bg)}
+.c{border:2px solid var(--line);font-size:14px;padding:4px 2px;color:var(--soft)}
+.c.in{background:var(--red);border-color:var(--red);color:var(--on);font-weight:600}
+.c.man{border-style:dashed;border-color:var(--ink)}
+.m{padding-left:10px;line-height:1.3}.m small{font-size:13px;color:var(--soft);display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+ul{list-style:none;margin:12px 0 0;padding:0}
+li label{display:flex;gap:12px;align-items:center;min-height:44px;border-top:1px solid var(--line)}
+li input{width:22px;height:22px;accent-color:var(--red)}li output{margin-left:auto;font-weight:600;white-space:nowrap}
+li:has(:checked) label{text-decoration:line-through;color:var(--soft)}
+.set{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;margin-top:10px}
+.set input,.set select{width:100%;min-height:44px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:6px 10px;font-size:16px}
+@media(max-width:640px){#now,.two{grid-template-columns:minmax(0,1fr)}#table{border-radius:32px;padding:10px}#table svg{max-width:112px}
+.row{grid-template-columns:62px repeat(4,minmax(0,1fr));gap:4px}.m{grid-column:2/-1;padding:0 0 4px}.head .m{display:none}.head{font-size:14px}.c{font-size:13px}.d{padding:4px 6px}}
+</style></head><body>
+<main>
+<section class="band y"><header><div><h1>Wer isst mit?</h1><p>Woche vom 11. bis 17. Januar 2027, Beispieldaten</p></div>
+<div class="act"><div class="seg" role="group" aria-label="Mahlzeit"><button id="m0">Mittag</button><button id="m1">Abend</button></div><button class="b" id="undo">Rückgängig</button><button class="b" id="reset">Zurücksetzen</button></div></header>
+<div id="now"><div id="table"></div><div id="day"></div></div>
+<form id="cmd"><label for="say">Sag dem Hub, was sich ändert</label><input id="say" autocomplete="off" placeholder="Tausche die Pasta mit den Burgern für heute Abend"><button class="b p">Ausführen</button></form>
+<div id="out" aria-live="polite"></div><div class="act" id="ex"></div><p>Hier tippt ihr noch, später sprecht ihr. „Heute“ ist im Prototyp Montag, der 11. Januar.</p></section>
+<section class="band"><h2 id="wh">Die Woche</h2><p class="soft">Rot heißt: isst zu Hause. Tippt auf ein Feld, um es zu ändern. Gestrichelte Felder habt ihr selbst geändert.</p><div id="week"></div></section>
+<section class="band two"><div><h2>Einkaufsliste</h2><p class="soft" id="ln"></p><ul id="list"></ul></div>
+<div><h2>Einstellungen</h2><p class="soft">Namen und Zeiten sind Beispiele. Änderungen bleiben nur in diesem Browser gespeichert.</p><div id="sets"></div></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const D=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'],KEY='family-hub-proto-1';
+const t=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+// Erwachsene: true = zu Hause, sonst Grund. Kinder: Schulschluss in Minuten, null = schulfrei.
+const BASE=[[true,'Büro','Büro',true,'Büro',true,true],['Büro',true,true,'Reise',true,true,true],[735,780,735,780,690,null,null],[785,930,735,785,785,null,null]];
+const EV=['','{3}: Nachmittagsunterricht','{3}: 6. Stunde entfällt','{1}: Dienstreise','','Oma hat Geburtstag',''];
+const COOK=[[30,20,45,20,30,60,60],[45,45,30,45,60,60,45]],MEAL=['Mittag','Abend'];
+const R=[
+['Linsenbolognese mit Nudeln',30,1,{'Nudeln|g':110,'Rote Linsen|g':50,'Passierte Tomaten|g':150,'Zwiebeln|Stück':.5}],
+['Pfannkuchen mit Apfelmus',20,1,{'Mehl|g':70,'Milch|ml':130,'Eier|Stück':1,'Apfelmus|g':100}],
+['Gemüsecurry mit Reis',35,1,{'Reis|g':70,'Kokosmilch|ml':100,'Möhren|g':100,'Paprika|Stück':.5}],
+['Brokkolinudeln',20,1,{'Nudeln|g':110,'Brokkoli|g':150,'Sahne|ml':50,'Parmesan|g':20}],
+['Hähnchen-Reis-Pfanne',30,0,{'Hähnchenbrust|g':130,'Reis|g':70,'Paprika|Stück':.5,'Zwiebeln|Stück':.5}],
+['Kartoffelgratin mit Salat',60,1,{'Kartoffeln|g':250,'Sahne|ml':80,'Käse, gerieben|g':40,'Kopfsalat|Stück':.25}],
+['Ofengemüse mit Feta',45,1,{'Kartoffeln|g':200,'Möhren|g':100,'Paprika|Stück':.5,'Feta|g':60}],
+['Lachs mit Kartoffeln',40,0,{'Lachsfilet|g':130,'Kartoffeln|g':250,'Brokkoli|g':120}],
+['Tomatensuppe mit Brot',25,1,{'Passierte Tomaten|g':250,'Sahne|ml':30,'Zwiebeln|Stück':.5,'Brot|g':80}],
+['Pasta mit Tomatensoße',25,1,{'Nudeln|g':120,'Passierte Tomaten|g':150,'Parmesan|g':20}],
+['Burger',30,0,{'Burgerbrötchen|Stück':1,'Hackfleisch|g':130,'Kopfsalat|Stück':.15,'Käse, gerieben|g':20}]];
+const ALIAS=[/linsen|bolognese|nudel/,/pfannkuchen/,/curry/,/brokkoli|nudel/,/hähnchen|hühnchen/,/gratin/,/ofengemüse/,/lachs|fisch/,/suppe/,/pasta|spaghetti|nudel/,/burger/];
+const ev=d=>EV[d].replace(/\{(\d)\}/,(_,p)=>esc(S.names[p]));
+const init=()=>({day:0,meal:0,names:['Alex','Kim','Mika','Lina'],way:[0,0,15,25],limit:810,dinner:1110,veg:false,ov:{},plan:{'0-0':0,'5-0':5,'0-1':9,'4-1':10},skip:{},done:{},rem:{}});
+// Ältere gespeicherte Stände kannten nur Mittagessen: Schlüssel "Tag" wird zu "Tag-0".
+const load=o=>{const n={...init(),...o};for(const f of['plan','skip'])n[f]=Object.fromEntries(Object.entries(n[f]).map(([k,v])=>[k.includes('-')?k:k+'-0',v]));return n};
+let S=init(),H=[],msg='',opts=[];
+const ok=(d,p,m)=>d+'-'+p+(m?'-1':'');
+const info=(d,p,m=S.meal)=>{const b=BASE[p][d];let on,txt,at=0;
+ if(m){on=b!=='Reise';txt=on?'da':b}
+ else if(p<2){on=b===true;txt=on?'da':b}
+ else if(b===null){on=true;txt='da'}
+ else{at=b+S.way[p];on=at<=S.limit;txt=on?t(at):'Schule';if(!on&&b<900)txt=t(at)}
+ const o=S.ov[ok(d,p,m)],man=o!==undefined&&o!==on;
+ if(man){on=o;txt=on?(at?t(at):'da'):'weg'}
+ return{on,txt,at,man}};
+const day=(d,m=S.meal)=>{const a=[0,1,2,3].map(p=>info(d,p,m)),e=a.filter(x=>x.on);return{a,n:e.length,time:m?S.dinner:Math.max(750,...e.map(x=>Math.ceil(x.at/5)*5))}};
+const free=(d,m)=>R.map((r,i)=>i).filter(i=>R[i][1]<=COOK[m][d]&&(!S.veg||R[i][2])&&!Object.entries(S.plan).some(([k,v])=>k!==d+'-'+m&&v===i)).sort((a,b)=>R[b][1]-R[a][1]);
+const pick=(d,m=S.meal)=>{const o=free(d,m);return o.length?o[(S.skip[d+'-'+m]||0)%o.length]:-1};
+const put=(k,v)=>{S.plan[k]=v;delete S.rem[k]};
+const when=k=>{const[d,m]=k.split('-');return(d==='0'?'heute':D[d])+' '+MEAL[m]};
+// Erinnerung = Essenszeit - Kochzeit - 10 Minuten Puffer
+const remind=(d,m)=>{const r=R[S.plan[d+'-'+m]];return day(d,m).time-r[1]-10+10*(S.rem[d+'-'+m]?.z||0)};
+const find=x=>{const f=R.findIndex(r=>x.includes(r[0].toLowerCase()));return f>=0?[f]:R.map((r,i)=>i).filter(i=>ALIAS[i].test(x))};
+const slot=x=>{let d=D.findIndex(n=>x.includes(n.toLowerCase())),given=true;if(d<0&&/übermorgen/.test(x))d=2;if(d<0&&/morgen/.test(x))d=1;if(d<0&&/heute/.test(x))d=0;if(d<0){d=S.day;given=false}
+ const m=/abend/.test(x)?1:/mittag/.test(x)?0:S.meal;return{d,m,given,k:d+'-'+m}};
+const dishAt=(k,neu,force)=>{const[d,m]=k.split('-').map(Number),old=S.plan[k],o=Object.keys(S.plan).find(q=>q!==k&&S.plan[q]===neu);
+ if(old===neu)return msg=R[neu][0]+' steht dort schon im Plan.';
+ const tight=[[k,neu],...(o&&old!==undefined?[[o,old]]:[])].find(([q,v])=>{const[a,b]=q.split('-');return R[v][1]>COOK[b][a]});
+ if(tight&&!force){const[a,b]=tight[0].split('-');msg=`${R[tight[1]][0]}: ${R[tight[1]][1]} Minuten nötig, ${when(tight[0])} habt ihr nur ${COOK[b][a]}. Trotzdem ändern?`;opts=[['Trotzdem ändern',()=>dishAt(k,neu,true)]];return}
+ act(()=>{put(k,neu);if(o){if(old!==undefined)put(o,old);else{delete S.plan[o];delete S.rem[o]}}S.day=d;S.meal=m;
+  msg=(o&&old!==undefined?`Getauscht: ${R[neu][0]} ${when(k)}, ${R[old][0]} ${when(o)}.`:o?`Verschoben: ${R[neu][0]} jetzt ${when(k)}.`:old!==undefined?`${R[neu][0]} ersetzt ${R[old][0]}, ${when(k)}.`:`${R[neu][0]} ist eingeplant, ${when(k)}.`)+(day(d,m).n?` Erinnerung um ${t(remind(d,m))}.`:'')})};
+const choose=(c,f)=>{if(c.length===1)return f(c[0]);msg='Welches Gericht meint ihr?';opts=c.map(i=>[R[i][0],()=>f(i)])};
+function run(raw){
+ const x=raw.toLowerCase().replace(/[.,!?„“"]/g,' ').replace(/\s+/g,' ').trim(),q=slot(x);msg='';opts=[];if(!x)return;
+ if(/rückgängig/.test(x)){if(H.length){S=JSON.parse(H.pop());msg='Die letzte Änderung ist zurückgenommen.'}else msg='Es gibt nichts zurückzunehmen.';return}
+ const w=x.match(/(?:tausch\S*|swap\S*|ersetz\S*|änder\S*|wechs\S*) (.+?) (?:mit|gegen|durch|zu|in|auf) (.+)/);
+ if(w){let neu=find(w[2]);const alt=find(w[1]);if(!alt.length||!neu.length){msg=`Das Gericht „${(alt.length?w[2]:w[1]).replace(/ (für|am) .*/,'')}“ kenne ich nicht.`;return}
+  let k=q.k;if(!alt.includes(S.plan[k])){const e=Object.keys(S.plan).find(z=>alt.includes(S.plan[z])&&!(neu.length===1&&S.plan[z]===neu[0]));if(e&&!q.given&&!/abend|mittag/.test(x))k=e;else{msg=S.plan[k]===undefined?`Für ${when(k)} ist noch nichts geplant.`:`Für ${when(k)} ist ${R[S.plan[k]][0]} geplant, nicht ${R[alt[0]][0]}.`;return}}
+  neu=neu.filter(i=>i!==S.plan[k]);if(!neu.length){msg='Das ist dasselbe Gericht.';return}return choose(neu,i=>dishAt(k,i))}
+ const p=S.names.findIndex(n=>(' '+x+' ').includes(' '+n.toLowerCase()+' '));
+ if(p>=0&&/\b(isst|ist|kommt|bleibt)\b/.test(x)&&!/^(wann|wer|was)/.test(x)){const on=!/nicht|kein|freund|weg|auswärts|später/.test(x);act(()=>{S.ov[ok(q.d,p,q.m)]=on;S.day=q.d;S.meal=q.m;msg=`${S.names[p]} ${on?'isst mit':'isst nicht mit'}, ${when(q.k)}. Jetzt sind es ${day(q.d,q.m).n}.`});return}
+ const v=day(q.d,q.m),pl=S.plan[q.k];
+ if(/^wer /.test(x)){S.day=q.d;S.meal=q.m;const l=v.a.map((a,i)=>a.on?S.names[i]+(a.at?' um '+t(a.at):''):'').filter(Boolean);msg=l.length?`Es kommen ${when(q.k)}: ${l.join(', ')}.`:`Es kommt ${when(q.k)} niemand.`;return}
+ if(/^(was|wann)/.test(x)){S.day=q.d;S.meal=q.m;msg=pl===undefined?`Für ${when(q.k)} ist noch nichts geplant.`:!v.n?'Es isst niemand mit.':`${R[pl][0]} um ${t(v.time)}. Fangt spätestens um ${t(v.time-R[pl][1])} an.`;return}
+ const c=find(x);if(c.length&&/gibt|koch|plan|möchte|will|mach|essen/.test(x))return choose(c,i=>dishAt(q.k,i));
+ msg='Das habe ich nicht verstanden. Probiert einen der Beispielsätze.'}
+const EX=()=>['Tausche die Pasta mit den Burgern für heute Abend','Wer kommt heute Mittag?',S.names[3]+' isst heute Mittag bei Freunden','Heute Mittag gibt es Lachs','Rückgängig'];
+const FOOD=['#e8703a','#7fa53a','#e9a13b','#c9472f'];
+const plate=(on,i)=>on?`<svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="103" cy="84" rx="62" ry="61" fill="#000" opacity=".14"/><circle cx="100" cy="76" r="61" fill="#fff"/><circle cx="100" cy="76" r="45" fill="#f1e9ee"/><path d="M66 82c-2-24 18-40 38-37 24 2 36 22 30 40-7 21-62 23-68-3z" fill="${FOOD[i]}"/><path d="M78 70c8-14 26-17 38-8-10-1-26 2-38 8z" fill="#fff" opacity=".4"/><g fill="#5d8a2c"><circle cx="112" cy="84" r="6"/><circle cx="88" cy="88" r="5"/><circle cx="104" cy="66" r="4"/></g><g fill="none" stroke="#8d7c93" stroke-width="5" stroke-linecap="round"><path d="M20 56v64M12 34v14q0 8 8 8t8-8V34M20 34v18M180 72v48"/></g><path d="M178 34q12 6 10 40h-10z" fill="#8d7c93"/></svg>`
+:`<svg viewBox="0 0 200 150" aria-hidden="true"><circle cx="100" cy="76" r="59" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="7 9" opacity=".5"/></svg>`;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const act=f=>{H.push(JSON.stringify(S));if(H.length>50)H.shift();f();draw()};
+function note(d,m,x){const k=d+'-'+m,r=R[S.plan[k]],q=S.rem[k]||{},at=remind(d,m),fin=Math.max(x.time,at+r[1]);
+ return`<div class="note"><div><b>Erinnerung um ${t(at)}</b><p>${q.on?`Läuft. Das Essen ist um ${t(fin)} fertig.`:`${r[0]} für ${x.n}, fertig um ${t(fin)}.${fin>x.time?` Das sind ${fin-x.time} Minuten zu spät.`:' 10 Minuten Puffer sind drin.'}`}</p></div>${q.on?'':'<div class="act"><button class="b p" id="go">Ich fange an</button><button class="b" id="later">In 10 Minuten nochmal</button><button class="b" id="fast">Schnelleres Gericht</button></div>'}</div>`}
+function draw(){
+ save();const d=S.day,M=S.meal,K=d+'-'+M,x=day(d),pl=S.plan[K],r=pl??pick(d);
+ const fid=document.activeElement?.id;
+ $('undo').disabled=!H.length;for(const i of[0,1])$('m'+i).setAttribute('aria-pressed',i===M);
+ $('wh').textContent='Die Woche: '+MEAL[M]+'essen';$('ex').innerHTML=EX().map((e,i)=>`<button type="button" id="e${i}" data-e="${esc(e)}">${esc(e)}</button>`).join('');
+ $('out').innerHTML=esc(msg)+(opts.length?`<div class="act">${opts.map((o,i)=>`<button class="b" data-o="${i}">${esc(o[0])}</button>`).join('')}</div>`:'');
+ $('table').innerHTML=x.a.map((a,p)=>`<button id="t${p}" data-c="${d}-${p}" aria-pressed="${a.on}">${plate(a.on,p)}<b>${esc(S.names[p])}</b><span>${a.on?(a.at?'kommt '+t(a.at):'ist da'):a.txt==='weg'?'isst nicht mit':a.at?'erst '+t(a.at)+' daheim':esc(a.txt)}</span></button>`).join('');
+ $('day').innerHTML=`<h3>${x.n?`${D[d]}${M?'abend':''}: ${x.n===1?'eine Person':x.n+' Personen'} um ${t(x.time)}`:`${D[d]}${M?'abend':''}: niemand zu Hause`}</h3>`+
+ (EV[d]&&!(M&&d!==3&&d!==5)?`<p class="ev">${ev(d)}</p>`:'')+
+ (!x.n?'<p>Hier muss niemand kochen.</p>':r<0?'<p>Kein weiteres Rezept passt zur Kochzeit. Gebt einen anderen Tag frei oder erlaubt Fleisch und Fisch.</p>':
+ `<div><p>${pl!==undefined?'Geplant':'Vorschlag'}</p><p class="dish">${R[r][0]}</p><p>Kochzeit ${R[r][1]} Minuten, ihr habt ${COOK[M][d]}.</p></div>`+
+ (pl===undefined?'<div class="act"><button class="b p" id="take">Übernehmen</button><button class="b" id="next">Anderer Vorschlag</button></div>':note(d,M,x)+'<div class="act"><button class="b" id="free">Aus dem Plan nehmen</button></div>'));
+ $('week').innerHTML=`<div class="row head"><span></span>${S.names.map(n=>`<span>${esc(n)}</span>`).join('')}<span class="m" style="text-align:left">Essen</span></div>`+D.map((n,i)=>{const w=day(i),m=S.plan[i+'-'+M],o=S.plan[i+'-'+(1-M)];
+ return`<div class="row ${i===d?'sel':''}"><button class="d" id="d${i}" data-d="${i}" aria-label="${n} anzeigen" aria-current="${i===d}"><b>${n.slice(0,2)}</b><small>${11+i}. Jan.</small></button>${w.a.map((a,p)=>`<button id="c${i}-${p}" class="c ${a.on?'in':''} ${a.man?'man':''}" data-c="${i}-${p}" aria-pressed="${a.on}" aria-label="${n}, ${esc(S.names[p])}: ${a.on?'isst mit':'isst nicht mit'}">${esc(a.txt)}</button>`).join('')}<div class="m">${!w.n?'Niemand da':m!==undefined?`<b>${R[m][0]}</b>`:'Noch offen'}${o!==undefined?`<small>${MEAL[1-M]}: ${R[o][0]}</small>`:''}${EV[i]?`<small>${ev(i)}</small>`:''}</div></div>`}).join('');
+ const L={};let c=0;for(const[k,v]of Object.entries(S.plan)){const n=day(...k.split('-').map(Number)).n;if(n){c++;for(const[g,q]of Object.entries(R[v][3]))L[g]=(L[g]||0)+q*n}}
+ $('ln').textContent=c?`Für ${c===1?'ein geplantes Essen':c+' geplante Essen'}, Mengen passen sich der Zahl der Esser an.`:'Übernehmt einen Vorschlag, dann erscheinen hier die Zutaten.';
+ $('list').innerHTML=Object.keys(L).sort((a,b)=>a.localeCompare(b,'de')).map((g,i)=>{const[n,u]=g.split('|'),q=u==='Stück'?Math.ceil(L[g]):Math.ceil(L[g]/10)*10;return`<li><label><input type="checkbox" id="g${i}" data-g="${g}" ${S.done[g]?'checked':''}>${n}<output>${q} ${u}</output></label></li>`}).join('');
+ $('sets').innerHTML=S.names.map((n,p)=>`<div class="set"><label for="n${p}">${p<2?'Erwachsene Person':'Schulkind'} ${p%2+1}</label><input id="n${p}" maxlength="12" value="${esc(n)}"></div>`+(p>1?`<div class="set"><label for="w${p}">Heimweg ${esc(n)}</label><select id="w${p}">${[5,10,15,20,25,30,40,50].map(m=>`<option value="${m}" ${m===S.way[p]?'selected':''}>${m} Minuten</option>`).join('')}</select></div>`:'')).join('')+
+ `<div class="set"><label for="lim">Mittagessen spätestens um</label><select id="lim">${[750,765,780,795,810,825,840,870].map(m=>`<option value="${m}" ${m===S.limit?'selected':''}>${t(m)} Uhr</option>`).join('')}</select></div><div class="set"><label for="din">Abendessen um</label><select id="din">${[1050,1080,1110,1140,1170].map(m=>`<option value="${m}" ${m===S.dinner?'selected':''}>${t(m)} Uhr</option>`).join('')}</select></div><div class="set"><label for="veg">Rezepte</label><select id="veg"><option value="">Alle</option><option value="1" ${S.veg?'selected':''}>Vegetarisch</option></select></div>`;
+ if(fid)$(fid)?.focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('form'))return;const d=S.day,m=S.meal,k=d+'-'+m,i=b.id;
+ if(b.dataset.e){$('say').value=b.dataset.e;run(b.dataset.e);return draw()}
+ if(b.dataset.o){const f=opts[+b.dataset.o][1];msg='';opts=[];f();return draw()}
+ msg='';opts=[];
+ if(b.dataset.c){const[j,p]=b.dataset.c.split('-').map(Number);act(()=>{S.ov[ok(j,p,m)]=!info(j,p).on;S.day=j})}
+ else if(b.dataset.d){S.day=+b.dataset.d;draw()}
+ else if(i==='m0'||i==='m1'){S.meal=+i[1];draw()}
+ else if(i==='take')act(()=>put(k,pick(d)));
+ else if(i==='free')act(()=>{delete S.plan[k];delete S.rem[k]});
+ else if(i==='next')act(()=>S.skip[k]=(S.skip[k]||0)+1);
+ else if(i==='go')act(()=>S.rem[k]={...S.rem[k],on:1});
+ else if(i==='later')act(()=>S.rem[k]={z:(S.rem[k]?.z||0)+1});
+ else if(i==='fast'){const c=free(d,m).find(z=>R[z][1]<R[S.plan[k]][1]);if(c===undefined){msg='Ein schnelleres freies Gericht gibt es nicht.';draw()}else act(()=>{put(k,c);msg=`Schneller: ${R[c][0]} in ${R[c][1]} Minuten.`})}
+ else if(i==='undo'&&H.length){S=JSON.parse(H.pop());draw()}
+ else if(i==='reset')act(()=>S=init())});
+$('cmd').addEventListener('submit',e=>{e.preventDefault();run($('say').value);$('say').value='';draw()});
+document.addEventListener('change',e=>{const x=e.target,i=x.id;if(i==='say')return;act(()=>{
+ if(x.dataset.g)S.done[x.dataset.g]=x.checked;
+ else if(i==='lim')S.limit=+x.value;else if(i==='din')S.dinner=+x.value;else if(i==='veg')S.veg=!!x.value;
+ else if(i[0]==='w')S.way[+i[1]]=+x.value;
+ else if(i[0]==='n')S.names[+i[1]]=x.value.trim()||init().names[+i[1]]})});
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S=load(o)}catch{}
+draw();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?.(o=>{if(o?.names){S=load(o);draw()}});
+}
+</script></body></html>

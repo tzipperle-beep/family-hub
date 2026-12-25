@@ -1,0 +1,20 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+      - name: Container bauen und starten
+        run: |
+          docker build -t family-hub .
+          docker run -d --name hub -p 8130:8130 family-hub
+          for i in $(seq 20); do curl -fs localhost:8130/api/view && exit 0; sleep 1; done
+          docker logs hub; exit 1

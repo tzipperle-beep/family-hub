@@ -1,0 +1,11 @@
+services:
+  family-hub:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "8130:8130"
+    volumes:
+      - ./data:/data
